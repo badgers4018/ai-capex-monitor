@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "buildCommand": "pnpm run build:static",
   "outputDirectory": "dist/public",
   "rewrites": [
