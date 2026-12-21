@@ -15,7 +15,7 @@ export default function NotFound() {
       {/* Brand logo */}
       <div className="mb-8 flex flex-col items-center gap-2">
         <img
-          src="/manus-storage/brand-logo_d3def2d5.png"
+          src="/assets/brand-logo_d3def2d5.png"
           alt="Capital Misallocation"
           className="w-12 h-12 opacity-80"
         />

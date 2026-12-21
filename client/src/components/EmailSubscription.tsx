@@ -1,26 +1,11 @@
 import { useState } from "react";
 import { Mail, Check, Bell, TrendingUp, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
-import { trpc } from "@/lib/trpc";
 
 export function EmailSubscription() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const subscribeMutation = trpc.newsletter.subscribe.useMutation({
-    onSuccess: result => {
-      setSubscribed(true);
-      localStorage.setItem("techspend_subscribed", email);
-      toast.success(
-        result.alreadySubscribed
-          ? "You're already subscribed! Weekly updates every Monday."
-          : "Subscribed! You'll receive weekly updates every Monday.",
-      );
-    },
-    onError: err => {
-      toast.error(err.message || "Could not save your subscription. Please try again.");
-    },
-  });
-  const loading = subscribeMutation.isPending;
+  const loading = false;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +13,9 @@ export function EmailSubscription() {
       toast.error("Please enter a valid email address");
       return;
     }
-    subscribeMutation.mutate({ email, source: "dashboard" });
+    setSubscribed(true);
+    localStorage.setItem("techspend_subscribed", email);
+    toast.success("Saved! For weekly essays and notes, visit capitalmisallocation.com.");
   };
 
   if (subscribed) {

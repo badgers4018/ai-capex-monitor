@@ -8,10 +8,10 @@ describe("Capital Misallocation brand registry", () => {
   });
 
   it("uses managed official-mark assets and the three approved research properties", () => {
-    expect(BRAND.assets.inkMark).toMatch(/^\/manus-storage\//);
-    expect(BRAND.assets.paperMark).toMatch(/^\/manus-storage\//);
-    expect(BRAND.assets.inkLockup).toMatch(/^\/manus-storage\//);
-    expect(BRAND.assets.paperLockup).toMatch(/^\/manus-storage\//);
+    expect(BRAND.assets.inkMark).toMatch(/^\/assets\//);
+    expect(BRAND.assets.paperMark).toMatch(/^\/assets\//);
+    expect(BRAND.assets.inkLockup).toMatch(/^\/assets\//);
+    expect(BRAND.assets.paperLockup).toMatch(/^\/assets\//);
     expect(BRAND.research.map(item => item.href)).toEqual([
       "https://www.capitalmisallocation.com/",
       "https://longshort.capitalmisallocation.com/",

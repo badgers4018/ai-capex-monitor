@@ -61,7 +61,7 @@ export function HeroSection() {
         {/* Brand Logo */}
         <div className="flex justify-center mb-2 sm:mb-4">
           <img
-            src="/manus-storage/brand-logo_d3def2d5.png"
+            src="/assets/brand-logo_d3def2d5.png"
             alt="Capital Misallocation"
             className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 opacity-90 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
           />

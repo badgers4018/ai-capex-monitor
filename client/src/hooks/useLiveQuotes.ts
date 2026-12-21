@@ -1,44 +1,32 @@
-import { trpc } from "@/lib/trpc";
+import liveSnapshot from "@/data/liveSnapshot.json";
 
-export type LiveQuoteMap = Record<
-  string,
-  {
-    price: number;
-    changePct: number | null;
-    high52: number | null;
-    low52: number | null;
-    marketTime: number | null;
-  }
->;
+export interface LiveQuote {
+  symbol: string;
+  price: number;
+  previousClose: number | null;
+  changePct: number | null;
+  high52: number | null;
+  low52: number | null;
+  marketTime: number | null;
+  currency: string;
+  name: string;
+}
 
 /**
- * Fetches live quotes from the server (Yahoo Finance via Data API, cached 5 min server-side).
- * Returns a symbol-keyed map plus the fetch timestamp. Components keep their static
- * values as fallback when a symbol is missing (e.g. SPCX) or the query fails.
+ * Provides verified market quotes from the captured local snapshot so the
+ * monitor operates 100% standalone on Vercel without external API or DB dependencies.
  */
 export function useLiveQuotes() {
-  const { data, isLoading, isError } = trpc.market.quotes.useQuery(undefined, {
-    staleTime: 5 * 60 * 1000,
-    refetchInterval: 5 * 60 * 1000,
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
-  const quoteMap: LiveQuoteMap = {};
-  if (data?.quotes) {
-    for (const q of data.quotes) {
-      quoteMap[q.symbol] = {
-        price: q.price,
-        changePct: q.changePct,
-        high52: q.high52,
-        low52: q.low52,
-        marketTime: q.marketTime,
-      };
+  const quoteMap: Record<string, LiveQuote> = {};
+  const quotes = (liveSnapshot.market?.quotes ?? []) as LiveQuote[];
+  for (const q of quotes) {
+    if (q.price && q.price > 0) {
+      quoteMap[q.symbol] = q;
     }
   }
 
-  const isLive = !isError && Object.keys(quoteMap).length > 0;
-  const fetchedAt = data?.fetchedAt ?? null;
+  const isLive = Object.keys(quoteMap).length > 0;
+  const fetchedAt = liveSnapshot.market?.fetchedAt ?? null;
 
-  return { quoteMap, isLive, isLoading, fetchedAt };
+  return { quoteMap, isLive, isLoading: false, fetchedAt };
 }

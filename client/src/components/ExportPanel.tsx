@@ -12,7 +12,7 @@ export function ExportPanel() {
     if (type === "excel") {
       // Direct download from storage
       const a = document.createElement("a");
-      a.href = "/manus-storage/Tech_Spending_Analysis_Jul3_2026_9806ff8b.xlsx";
+      a.href = "/assets/Tech_Spending_Analysis_Jul3_2026_9806ff8b.xlsx";
       a.download = "Tech_Spending_Analysis_Jul3_2026.xlsx";
       a.click();
     } else if (type === "csv") {

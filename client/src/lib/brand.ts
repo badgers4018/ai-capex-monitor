@@ -4,12 +4,12 @@ export const BRAND = {
   lockup: "Capital Misallocation — AI Capex Monitor",
   thesis: "A trillion-dollar buildout is now searching for its economic clearing price.",
   assets: {
-    inkMark: "/manus-storage/capital-misallocation-mark-ink_e8476ae6.png",
-    paperMark: "/manus-storage/capital-misallocation-mark-paper_c9f136be.png",
-    inkLockup: "/manus-storage/capital-misallocation-ai-capex-monitor-lockup-ink_ce8250a0.png",
-    paperLockup: "/manus-storage/capital-misallocation-ai-capex-monitor-lockup-paper_a7ee8ebc.png",
-    favicon: "/manus-storage/capital-misallocation-mark-32_459138ca.png",
-    appIcon: "/manus-storage/capital-misallocation-mark-180_187fe590.png",
+    inkMark: "/assets/capital-misallocation-mark-ink_e8476ae6.png",
+    paperMark: "/assets/capital-misallocation-mark-paper_c9f136be.png",
+    inkLockup: "/assets/capital-misallocation-ai-capex-monitor-lockup-ink_ce8250a0.png",
+    paperLockup: "/assets/capital-misallocation-ai-capex-monitor-lockup-paper_a7ee8ebc.png",
+    favicon: "/assets/capital-misallocation-mark-32_459138ca.png",
+    appIcon: "/assets/capital-misallocation-mark-180_187fe590.png",
   },
   research: [
     {

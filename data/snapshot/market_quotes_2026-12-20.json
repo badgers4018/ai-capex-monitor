@@ -1,0 +1,115 @@
+{
+  "quotes": [
+    {
+      "symbol": "NVDA",
+      "price": 141.22,
+      "previousClose": 137.77000427246094,
+      "changePct": 2.5041704438915273,
+      "high52": 243.37,
+      "low52": 118.25,
+      "marketTime": 1797627601,
+      "currency": "USD",
+      "name": "NVIDIA Corporation"
+    },
+    {
+      "symbol": "MSFT",
+      "price": 452.15,
+      "previousClose": 439.20001220703125,
+      "changePct": 2.9485399437703856,
+      "high52": 559.15,
+      "low52": 349.2,
+      "marketTime": 1797627601,
+      "currency": "USD",
+      "name": "Microsoft Corporation"
+    },
+    {
+      "symbol": "GOOGL",
+      "price": 282.49,
+      "previousClose": 279.9200134277344,
+      "changePct": 0.9181146216717782,
+      "high52": 408.61,
+      "low52": 259,
+      "marketTime": 1797627602,
+      "currency": "USD",
+      "name": "Alphabet Inc."
+    },
+    {
+      "symbol": "AMZN",
+      "price": 264.38,
+      "previousClose": 259.42999267578125,
+      "changePct": 1.9080320178727148,
+      "high52": 287.2,
+      "low52": 196,
+      "marketTime": 1797627601,
+      "currency": "USD",
+      "name": "Amazon.com, Inc."
+    },
+    {
+      "symbol": "META",
+      "price": 712.46,
+      "previousClose": 703.7999877929688,
+      "changePct": 1.2304649555604614,
+      "high52": 779.82,
+      "low52": 520.26,
+      "marketTime": 1797627600,
+      "currency": "USD",
+      "name": "Meta Platforms, Inc."
+    },
+    {
+      "symbol": "ORCL",
+      "price": 120.46,
+      "previousClose": 120.01000213623047,
+      "changePct": 0.3749669658856482,
+      "high52": 250.25,
+      "low52": 92.27,
+      "marketTime": 1797627890,
+      "currency": "USD",
+      "name": "Oracle Corporation"
+    },
+    {
+      "symbol": "CRWV",
+      "price": 55.51,
+      "previousClose": 51.61000061035156,
+      "changePct": 7.556673790982677,
+      "high52": 138.25,
+      "low52": 37.4,
+      "marketTime": 1797627600,
+      "currency": "USD",
+      "name": "CoreWeave, Inc."
+    },
+    {
+      "symbol": "NBIS",
+      "price": 106.17,
+      "previousClose": 102.33999633789062,
+      "changePct": 3.7424309157331344,
+      "high52": 299.86,
+      "low52": 73.52,
+      "marketTime": 1797627600,
+      "currency": "USD",
+      "name": null
+    },
+    {
+      "symbol": "AMD",
+      "price": 512.84,
+      "previousClose": 507.17999267578125,
+      "changePct": 1.1159760648991108,
+      "high52": 658.52,
+      "low52": 188.22,
+      "marketTime": 1797627602,
+      "currency": "USD",
+      "name": "Advanced Micro Devices, Inc."
+    },
+    {
+      "symbol": "AVGO",
+      "price": 391.05,
+      "previousClose": 389.04998779296875,
+      "changePct": 0.5140758950738122,
+      "high52": 495,
+      "low52": 278,
+      "marketTime": 1797627601,
+      "currency": "USD",
+      "name": "Broadcom Inc."
+    }
+  ],
+  "fetchedAt": 1797828668085
+}

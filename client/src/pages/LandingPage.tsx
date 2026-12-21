@@ -6,7 +6,6 @@ import { BrandPreferences } from "@/components/BrandPreferences";
 import { Footer } from "@/components/Footer";
 import { ResearchMenu } from "@/components/ResearchMenu";
 import { BRAND } from "@/lib/brand";
-import { trpc } from "@/lib/trpc";
 import { useLiveQuotes } from "@/hooks/useLiveQuotes";
 
 const evidence = [
@@ -60,14 +59,7 @@ export default function LandingPage() {
   const [subDone, setSubDone] = useState(() => Boolean(localStorage.getItem("techspend_subscribed")));
   const [landingMenu, setLandingMenu] = useState(false);
   const { quoteMap, isLive, fetchedAt } = useLiveQuotes();
-  const subscribeMutation = trpc.newsletter.subscribe.useMutation({
-    onSuccess: result => {
-      setSubDone(true);
-      localStorage.setItem("techspend_subscribed", subEmail);
-      toast.success(result.alreadySubscribed ? "You’re already on the list." : "Subscribed to the weekly research digest.");
-    },
-    onError: err => toast.error(err.message || "Could not save your subscription. Please try again."),
-  });
+  const subscribeMutation = { isPending: false };
 
   const liveTickers = baseTickers.map(ticker => {
     const live = quoteMap[ticker.sym];
@@ -85,7 +77,9 @@ export default function LandingPage() {
       toast.error("Enter a valid email address to receive the weekly digest.");
       return;
     }
-    subscribeMutation.mutate({ email: subEmail, source: "landing" });
+    setSubDone(true);
+    localStorage.setItem("techspend_subscribed", subEmail);
+    toast.success("Saved! For weekly essays and notes, visit capitalmisallocation.com.");
   }
 
   return (

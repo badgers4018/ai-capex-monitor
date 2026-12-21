@@ -1,6 +1,6 @@
 import { AlertCircle, TrendingUp, TrendingDown, Zap, Building2, Globe, Search, X } from "lucide-react";
 import { useState, useMemo } from "react";
-import { trpc } from "@/lib/trpc";
+import liveSnapshot from "@/data/liveSnapshot.json";
 
 interface ChangelogEntry {
   date: string;
@@ -266,11 +266,8 @@ export function ChangelogFeed() {
   const [activeCategory, setActiveCategory] = useState<CategoryKey | "all">("all");
   const [activeImpact, setActiveImpact] = useState<ImpactKey | "all">("all");
 
-  // Fetch dynamic entries from DB (weekly refresh results)
-  const { data: dbData } = trpc.changelog.list.useQuery(undefined, {
-    retry: false,
-    refetchOnWindowFocus: false,
-  });
+  // Load captured weekly refresh entries from local snapshot (standalone mode)
+  const dbData = liveSnapshot.changelog;
 
   // Merge DB entries with static entries, DB entries appear first
   const dbEntries: ChangelogEntry[] = (dbData?.entries || []).map((e) => ({
